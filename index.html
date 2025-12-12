@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Secure Login</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #0a0a0a;
+        color: #fff;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .box {
+        background: #111;
+        padding: 25px;
+        width: 350px;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0,255,0,0.4);
+        border: 1px solid #0f0;
+    }
+
+    h2 {
+        text-align: center;
+        color: #0f0;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        background: #000;
+        border: 1px solid #0f0;
+        color: #0f0;
+        border-radius: 5px;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        background: #0f0;
+        border: none;
+        font-weight: bold;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+    #resultBox {
+        margin-top: 20px;
+        padding: 15px;
+        background: #000;
+        border: 1px solid #f00;
+        display: none;
+        color: #f00;
+        font-size: 14px;
+        text-align: center;
+        animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+        50% { opacity: 0.4; }
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Secure Login</h2>
+    <input type="text" id="username" placeholder="Enter ID">
+    <input type="password" id="password" placeholder="Enter Password">
+    <button onclick="prank()">Login</button>
+
+    <div id="resultBox"></div>
+</div>
+
+<script>
+function prank() {
+    document.getElementById("resultBox").style.display = "block";
+    document.getElementById("resultBox").innerHTML =
+        "⚠️ Congratulations!<br><br>" +
+        "Your data, messages, photos & passwords are now<br>" +
+        "<b>successfully transferring to Unique Adhikari’s device...</b><br><br>" +
+        "📡 Progress: <span id='percent'>0%</span>";
+
+    let percent = 0;
+    let interval = setInterval(() => {
+        percent += 5;
+        document.getElementById("percent").innerText = percent + "%";
+
+        if (percent >= 100) {
+            clearInterval(interval);
+            document.getElementById("resultBox").innerHTML =
+                "✅ Transfer Completed Successfully!<br><br>" +
+                "<b>All your data is now saved on Unique Adhikari’s device.</b><br><br>" +
+                "😈 Thank you for using our service.";
+        }
+    }, 250);
+}
+</script>
+
+</body>
+</html>
